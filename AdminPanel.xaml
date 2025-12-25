@@ -1,0 +1,76 @@
+﻿<Page x:Class="SecureSystem.AdminPanel"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Панель Администратора"
+      Background="White">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Управление Пользователями" FontSize="22" FontWeight="Light" Foreground="#333" Margin="0,0,0,15"/>
+
+        <DataGrid x:Name="GridUsers" Grid.Row="1" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="False" 
+                  CanUserAddRows="False"
+                  AlternatingRowBackground="#F9F9F9" 
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#EEE"
+                  Background="White"
+                  BorderBrush="#DDD">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="#" Binding="{Binding UserId}" IsReadOnly="True" Width="40"/>
+
+                <DataGridTextColumn Header="Логин" Binding="{Binding Username}" Width="*"/>
+
+                <DataGridTextColumn Header="Хэш пароля" Binding="{Binding PasswordHash}" Width="150"/>
+                <DataGridCheckBoxColumn Header="Блок" Binding="{Binding IsBlocked}" Width="50"/>
+                <DataGridTextColumn Header="Ошибки" Binding="{Binding FailedAttempts}" Width="60"/>
+
+                <DataGridComboBoxColumn x:Name="ColRole" Header="Роль" Width="120"
+                                        DisplayMemberPath="RoleName" 
+                                        SelectedValuePath="RoleId" 
+                                        SelectedValueBinding="{Binding RoleId, UpdateSourceTrigger=PropertyChanged}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" BorderBrush="#DDD" BorderThickness="1" CornerRadius="4" Margin="0,15,0,0" Padding="15" Background="#FAFAFA">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Новый пользователь" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="Логин"/>
+                            <TextBox x:Name="NewLogin" Width="150" Padding="2"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="Пароль"/>
+                            <TextBox x:Name="NewPass" Width="150" Padding="2"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Роль"/>
+                            <ComboBox x:Name="NewRole" Width="120" DisplayMemberPath="RoleName" SelectedValuePath="RoleId"/>
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Bottom">
+                    <Button Content="ДОБАВИТЬ" Background="#4CAF50" Foreground="White" Padding="15,5" Margin="0,0,0,5" Click="BtnAdd_Click"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Сохранить изменения" Margin="0,0,5,0" Padding="5" Click="BtnSave_Click"/>
+                        <Button Content="Обновить" Padding="5" Click="BtnRefresh_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

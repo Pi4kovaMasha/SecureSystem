@@ -1,0 +1,29 @@
+﻿<Page x:Class="SecureSystem.ClientDashboard"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Личный кабинет"
+      Background="#F0F2F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#009688">
+            <Grid>
+                <TextBlock Text="ЛИЧНЫЙ КАБИНЕТ" Foreground="White" VerticalAlignment="Center" Margin="20,0" FontSize="18" FontWeight="SemiBold"/>
+                <Button x:Name="BtnLogout" Content="Выйти" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="20,0" Padding="15,5" Background="White" Foreground="#009688" BorderThickness="0" Click="BtnLogout_Click"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20">
+            <Border Background="White" CornerRadius="5" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Добро пожаловать в систему!" FontSize="20" Foreground="#333"/>
+                    <TextBlock Text="Здесь будет ваш функционал пользователя." Margin="0,10" Foreground="Gray"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
